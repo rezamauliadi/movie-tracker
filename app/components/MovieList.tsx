@@ -1,15 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
-import { Search, Star } from "lucide-react";
+import Link from "next/link";
+import { Search, Eye } from "lucide-react";
 import type { Movie } from "@/lib/tmdb";
+import MovieCard from "./MovieCard";
 
 interface MovieListProps {
   initialMovies: Movie[];
+  watchedMovieIds: number[];
 }
 
-export default function MovieList({ initialMovies }: MovieListProps) {
+export default function MovieList({
+  initialMovies,
+  watchedMovieIds,
+}: MovieListProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [movies, setMovies] = useState<Movie[]>(initialMovies);
   const [isSearching, setIsSearching] = useState(false);
@@ -44,9 +49,18 @@ export default function MovieList({ initialMovies }: MovieListProps) {
       {/* Header */}
       <header className="border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="container mx-auto px-4 py-6">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-            Movie Tracker
-          </h1>
+          <div className="flex items-center justify-between mb-6">
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+              Movie Tracker
+            </h1>
+            <Link
+              href="/watched"
+              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
+            >
+              <Eye className="w-5 h-5" />
+              <span>My Watched List</span>
+            </Link>
+          </div>
 
           {/* Search Box */}
           <div className="relative max-w-2xl">
@@ -86,44 +100,11 @@ export default function MovieList({ initialMovies }: MovieListProps) {
         {movies.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
             {movies.map((movie) => (
-              <div
+              <MovieCard
                 key={movie.id}
-                className="group cursor-pointer transition-transform hover:scale-105"
-              >
-                <div className="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-lg">
-                  {movie.poster_path ? (
-                    <Image
-                      src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                      alt={movie.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, (max-width: 1280px) 20vw, 16vw"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-400">
-                      No Image
-                    </div>
-                  )}
-
-                  {/* Rating Badge */}
-                  <div className="absolute top-2 right-2 bg-black/70 backdrop-blur-sm rounded-lg px-2 py-1 flex items-center gap-1">
-                    <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    <span className="text-white text-sm font-medium">
-                      {movie.vote_average.toFixed(1)}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Movie Info */}
-                <div className="mt-3 space-y-1">
-                  <h3 className="font-semibold text-gray-900 dark:text-white line-clamp-2 text-sm leading-tight">
-                    {movie.title}
-                  </h3>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">
-                    {new Date(movie.release_date).getFullYear()}
-                  </p>
-                </div>
-              </div>
+                movie={movie}
+                isWatched={watchedMovieIds.includes(movie.id)}
+              />
             ))}
           </div>
         ) : (
