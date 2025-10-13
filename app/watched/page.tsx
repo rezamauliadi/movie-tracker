@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Film } from "lucide-react";
 import { getWatchedMovies } from "@/lib/supabase/actions";
 import { getMovieDetails } from "@/lib/tmdb";
-import WatchedMovieCard from "@/app/components/WatchedMovieCard";
+import WatchedMovieCard from "@/components/shared/WatchedMovieCard";
+import { Button } from "@/components/ui/Button";
 
 export default async function WatchedPage() {
   const watchedMovieIds = await getWatchedMovies();
@@ -17,30 +18,34 @@ export default async function WatchedPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950">
       {/* Header */}
-      <header className="border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center gap-4 mb-6">
-            <Link
-              href="/"
-              className="flex items-center gap-2 px-4 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-lg font-medium transition-colors"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              <span>Back to Movies</span>
-            </Link>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <Button variant="ghost" size="sm" asChild className="mb-4 -ml-2">
+                <Link href="/">
+                  <ArrowLeft />
+                  Back to Movies
+                </Link>
+              </Button>
+              <h1 className="text-3xl font-bold tracking-tight">
+                My Watched List
+              </h1>
+              <p className="text-sm text-muted-foreground mt-1">
+                Your personal movie collection
+              </p>
+            </div>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-            My Watched List
-          </h1>
         </div>
       </header>
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
-        <div className="mb-6">
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold tracking-tight">
             Movies You've Watched
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-muted-foreground mt-2">
             {sortedMovies.length} movie{sortedMovies.length !== 1 ? "s" : ""} in
             your collection
           </p>
@@ -54,16 +59,18 @@ export default async function WatchedPage() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-16">
-            <p className="text-gray-500 dark:text-gray-400 text-lg mb-4">
-              You haven't watched any movies yet.
+          <div className="flex flex-col items-center justify-center py-24">
+            <div className="rounded-full bg-muted p-6 mb-4">
+              <Film className="size-12 text-muted-foreground" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">No movies yet</h3>
+            <p className="text-muted-foreground text-center mb-6 max-w-sm">
+              You haven't watched any movies yet. Start exploring and add movies
+              to your collection!
             </p>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
-            >
-              Browse Movies
-            </Link>
+            <Button asChild size="lg">
+              <Link href="/">Browse Movies</Link>
+            </Button>
           </div>
         )}
       </main>

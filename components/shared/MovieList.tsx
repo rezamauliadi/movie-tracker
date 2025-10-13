@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Search, Eye } from "lucide-react";
+import { Search, Eye, Loader2 } from "lucide-react";
 import type { Movie } from "@/lib/tmdb";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 import MovieCard from "./MovieCard";
 
 interface MovieListProps {
@@ -47,35 +49,37 @@ export default function MovieList({
   return (
     <>
       {/* Header */}
-      <header className="border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-              Movie Tracker
-            </h1>
-            <Link
-              href="/watched"
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
-            >
-              <Eye className="w-5 h-5" />
-              <span>My Watched List</span>
-            </Link>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight">
+                Movie Tracker
+              </h1>
+              <p className="text-sm text-muted-foreground mt-1">
+                Discover and track your favorite movies
+              </p>
+            </div>
+            <Button asChild size="default">
+              <Link href="/watched">
+                <Eye />
+                My Watched List
+              </Link>
+            </Button>
           </div>
 
           {/* Search Box */}
           <div className="relative max-w-2xl">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-            <input
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+            <Input
               type="text"
               placeholder="Search movies..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+              className="pl-10 pr-10"
             />
             {isSearching && (
-              <div className="absolute right-4 top-1/2 -translate-y-1/2">
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-500" />
-              </div>
+              <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 size-4 animate-spin text-muted-foreground" />
             )}
           </div>
         </div>
@@ -83,13 +87,13 @@ export default function MovieList({
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
-        <div className="mb-6">
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold tracking-tight">
             {searchQuery
               ? `Search Results for "${searchQuery}"`
               : "Popular Movies"}
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-muted-foreground mt-2">
             {searchQuery
               ? `Found ${movies.length} movie${movies.length !== 1 ? "s" : ""}`
               : "Discover the most popular movies right now"}
@@ -108,8 +112,8 @@ export default function MovieList({
             ))}
           </div>
         ) : (
-          <div className="text-center py-16">
-            <p className="text-gray-500 dark:text-gray-400 text-lg">
+          <div className="flex flex-col items-center justify-center py-24">
+            <p className="text-muted-foreground text-lg mb-4">
               {searchQuery
                 ? "No movies found. Try a different search."
                 : "No movies available."}

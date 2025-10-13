@@ -1,6 +1,6 @@
 import { getPopularMovies } from "@/lib/tmdb";
 import { getWatchedMovies } from "@/lib/supabase/actions";
-import MovieList from "./components/MovieList";
+import MovieList from "@/components/shared/MovieList";
 
 export default async function Home() {
   const [movies, watchedMovieIds] = await Promise.all([
