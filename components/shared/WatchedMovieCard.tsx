@@ -1,11 +1,14 @@
 "use client";
 
+import { Loader2, Star, Trash2 } from "lucide-react";
 import { useTransition } from "react";
+
 import Image from "next/image";
-import { Star, Trash2, Loader2 } from "lucide-react";
-import type { MovieDetails } from "@/lib/tmdb";
-import { removeMovieFromWatchedList } from "@/lib/supabase/actions";
+
 import { Button } from "@/components/ui/Button";
+
+import { removeMovieFromWatchedList } from "@/lib/supabase/actions";
+import type { MovieDetails } from "@/lib/tmdb";
 import { cn } from "@/lib/utils";
 
 interface WatchedMovieCardProps {

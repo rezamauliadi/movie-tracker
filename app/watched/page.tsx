@@ -1,9 +1,13 @@
-import Link from "next/link";
 import { ArrowLeft, Film } from "lucide-react";
+
+import Link from "next/link";
+
+import { Button } from "@/components/ui/Button";
+
+import WatchedMovieCard from "@/components/shared/WatchedMovieCard";
+
 import { getWatchedMovies } from "@/lib/supabase/actions";
 import { getMovieDetails } from "@/lib/tmdb";
-import WatchedMovieCard from "@/components/shared/WatchedMovieCard";
-import { Button } from "@/components/ui/Button";
 
 export default async function WatchedPage() {
   const watchedMovieIds = await getWatchedMovies();

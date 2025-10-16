@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+
 import { searchMovies } from "@/lib/tmdb";
 
 export async function GET(request: NextRequest) {

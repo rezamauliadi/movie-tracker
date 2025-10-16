@@ -1,11 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Eye, Loader2, Search } from "lucide-react";
+import { useEffect, useState } from "react";
+
 import Link from "next/link";
-import { Search, Eye, Loader2 } from "lucide-react";
-import type { Movie } from "@/lib/tmdb";
+
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+
+import type { Movie } from "@/lib/tmdb";
+
 import MovieCard from "./MovieCard";
 
 interface MovieListProps {
