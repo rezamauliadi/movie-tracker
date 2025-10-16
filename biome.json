@@ -28,9 +28,41 @@
     }
   },
   "assist": {
+    "enabled": true,
     "actions": {
       "source": {
-        "organizeImports": "on"
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ":NODE:",
+              [
+                "**",
+                "!@/**",
+                "!#*",
+                "!./**",
+                "!../**",
+                "!@/components",
+                "!@/components/**",
+                "!@/lib",
+                "!@/lib/**",
+                "!next/image",
+                "!next/link"
+              ],
+              ":BLANK_LINE:",
+              ["next/image", "next/link"],
+              ":BLANK_LINE:",
+              ["@/components/ui", "@/components/ui/**"],
+              ":BLANK_LINE:",
+              ["@/components/shared", "@/components/shared/**"],
+              ":BLANK_LINE:",
+              ["@/lib", "@/lib/**"],
+              ":BLANK_LINE:",
+              "**"
+            ],
+            "identifierOrder": "natural"
+          }
+        }
       }
     }
   }
